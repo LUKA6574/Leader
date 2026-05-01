@@ -10,3 +10,11 @@ class MainWindow(QMainWindow):
         # 暂时放一个标签，证明窗口可以显示内容
         central_label = QLabel("欢迎使用 Leader！")
         self.setCentralWidget(central_label)
+class MenuBar(QMenuBar):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.parent = parent
+        self.file_menu = QMenu("文件", self)
+        self.file_menu.addAction(QAction("打开", self, triggered=self.open_file))
+        self.file_menu.addAction(QAction("保存", self, triggered=self.save_file))
+        self.file_menu.addAction(QAction())
